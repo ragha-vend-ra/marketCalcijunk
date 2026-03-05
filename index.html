@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Market Calculator</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-gradient-to-r from-blue-100 to-indigo-200 min-h-screen flex items-center justify-center">
+
+<div class="bg-white p-8 rounded-xl shadow-xl w-[420px]">
+
+<h1 class="text-2xl font-bold text-center text-indigo-600 mb-6">
+Market Commission Calculator
+</h1>
+
+<div class="space-y-4">
+
+<div>
+<label class="font-medium">Weight</label>
+<input id="weight" type="number" class="w-full border p-2 rounded">
+</div>
+
+<div>
+<label class="font-medium">Rate</label>
+<input id="rate" type="number" class="w-full border p-2 rounded">
+</div>
+
+<div>
+<label class="font-medium">Number of Bags</label>
+<input id="bags" type="number" class="w-full border p-2 rounded">
+</div>
+
+<button onclick="calculate()" 
+class="w-full bg-indigo-600 text-white py-2 rounded hover:bg-indigo-700">
+Calculate
+</button>
+
+</div>
+
+<div id="resultBox" class="mt-6 hidden">
+
+<h2 class="font-semibold text-lg mb-3">Results</h2>
+
+<div class="grid grid-cols-2 gap-2 text-sm">
+
+<div>Amount</div>
+<div id="amount"></div>
+
+<div>Commission</div>
+<div id="commission"></div>
+
+<div>Labour (Hamali)</div>
+<div id="labour"></div>
+
+<div>Veman</div>
+<div id="veman"></div>
+
+<div>Cess</div>
+<div id="cess"></div>
+
+<div>Association Fund</div>
+<div id="association"></div>
+
+<div>CGST</div>
+<div id="cgst"></div>
+
+<div>SGST</div>
+<div id="sgst"></div>
+
+<div class="font-semibold">Total Charges</div>
+<div id="totalCharges" class="font-semibold"></div>
+
+<div class="text-lg font-bold text-green-600">
+Total Payable Amount
+</div>
+
+<div id="totalPayable" class="text-lg font-bold text-green-600"></div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function calculate(){
+
+let weight = parseFloat(document.getElementById("weight").value) || 0;
+let rate = parseFloat(document.getElementById("rate").value) || 0;
+let bags = parseFloat(document.getElementById("bags").value) || 0;
+
+let amount = weight * rate;
+let commission = amount * 0.02;
+let labour = bags * 5.5;
+let veman = bags * 2;
+let cess = amount * 0.006;
+let association = bags * 0.5;
+let cgst = amount * 0.025;
+let sgst = amount * 0.025;
+
+let totalCharges = commission + labour + veman + cess + association + cgst + sgst;
+
+let totalPayable = amount + totalCharges;
+
+document.getElementById("amount").innerText = "₹ " + amount.toFixed(2);
+document.getElementById("commission").innerText = "₹ " + commission.toFixed(2);
+document.getElementById("labour").innerText = "₹ " + labour.toFixed(2);
+document.getElementById("veman").innerText = "₹ " + veman.toFixed(2);
+document.getElementById("cess").innerText = "₹ " + cess.toFixed(2);
+document.getElementById("association").innerText = "₹ " + association.toFixed(2);
+document.getElementById("cgst").innerText = "₹ " + cgst.toFixed(2);
+document.getElementById("sgst").innerText = "₹ " + sgst.toFixed(2);
+document.getElementById("totalCharges").innerText = "₹ " + totalCharges.toFixed(2);
+document.getElementById("totalPayable").innerText = "₹ " + totalPayable.toFixed(2);
+
+document.getElementById("resultBox").classList.remove("hidden");
+
+}
+
+</script>
+
+</body>
+</html>
